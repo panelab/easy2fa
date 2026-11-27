@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+/* Linear-inspired tokens. Dark is the primary theme; light follows the OS. */
+:root {
+  --bg: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f7f7f8;
+  --bg-inset: #f2f2f4;
+  --border: #ebebef;
+  --border-strong: #dfdfe5;
+  --fg: #1b1c1f;
+  --fg-muted: #64676f;
+  --fg-subtle: #9a9da5;
+  --hover: rgba(15, 16, 20, 0.035);
+  --selected: rgba(15, 16, 20, 0.055);
+  --accent: #5e6ad2;
+  --accent-hover: #4f5bc4;
+  --accent-soft: rgba(94, 106, 210, 0.1);
+  --accent-fg: #ffffff;
+  --danger: #dc3e42;
+  --danger-soft: rgba(220, 62, 66, 0.09);
+  --warning: #d97706;
+  --success: #2f9e6a;
+  --success-soft: rgba(47, 158, 106, 0.1);
+  --ring: rgba(94, 106, 210, 0.35);
+  --shadow: 0 0 0 1px rgba(15, 16, 20, 0.06), 0 16px 48px -8px rgba(15, 16, 20, 0.22), 0 4px 12px rgba(15, 16, 20, 0.06);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181b;
+    --bg-elevated: #1d1e22;
+    --bg-subtle: #1b1c1f;
+    --bg-inset: #121315;
+    --border: rgba(255, 255, 255, 0.065);
+    --border-strong: rgba(255, 255, 255, 0.1);
+    --fg: #eeeff1;
+    --fg-muted: #9a9ea7;
+    --fg-subtle: #686b74;
+    --hover: rgba(255, 255, 255, 0.03);
+    --selected: rgba(255, 255, 255, 0.055);
+    --accent: #6c78e6;
+    --accent-hover: #7d88ec;
+    --accent-soft: rgba(108, 120, 230, 0.14);
+    --accent-fg: #ffffff;
+    --danger: #ef5b5f;
+    --danger-soft: rgba(239, 91, 95, 0.12);
+    --warning: #f0a33a;
+    --success: #4cc38a;
+    --success-soft: rgba(76, 195, 138, 0.12);
+    --ring: rgba(108, 120, 230, 0.45);
+    --shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 24px 64px -12px rgba(0, 0, 0, 0.7), 0 8px 24px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--bg-subtle);
+  --color-inset: var(--bg-inset);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-faint: var(--fg-subtle);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--fg);
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01", "ss03";
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  overflow: hidden;
+}
+
+/* Outside Tauri (browser preview) show the palette floating on a desktop. */
+body.browser {
+  background: radial-gradient(1200px 600px at 20% 0%, #2a2f5a 0%, transparent 60%),
+    radial-gradient(900px 500px at 90% 100%, #3a2546 0%, transparent 55%), #0b0c0f;
+}
+@media (prefers-color-scheme: light) {
+  body.browser {
+    background: radial-gradient(1200px 600px at 20% 0%, #dfe3ff 0%, transparent 60%),
+      radial-gradient(900px 500px at 90% 100%, #f3e3f5 0%, transparent 55%), #eef0f5;
+  }
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "cv11";
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 10px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+[cmdk-item][data-selected="true"] {
+  background: var(--selected);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-pop {
+  animation: pop-in 140ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.animate-fade {
+  animation: fade-in 160ms ease-out;
+}
+.animate-shake {
+  animation: shake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+.animate-spin-slow {
+  animation: spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
