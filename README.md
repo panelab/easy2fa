@@ -6,6 +6,8 @@
 
 Open source, local-first, no account.
 
+**[Download the latest release](https://github.com/panelab/easy2fa/releases/latest)** for macOS, Windows or Linux.
+
 ## Features
 
 - **⌘K palette.** Global shortcut, fuzzy search, favorites and recents, live countdown, copy the next code early, auto-clear the clipboard.
@@ -45,6 +47,8 @@ npm run dev             # UI only, in a browser, with a mock backend
 cd src-tauri && cargo test
 npm run tauri build     # release installers (.dmg / .msi / .deb / .AppImage)
 ```
+
+To publish a release, bump the version in `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`, then push a tag (`git tag v0.2.0 && git push origin v0.2.0`). GitHub Actions builds every installer and attaches it to the release.
 
 In the browser preview, the mock vault's password is `password`.
 
